@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#E7EBF1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121826" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EFEDE4">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,30 +15,29 @@
 <title>Da Lat Trip</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
-:root{
- --bg:#E7EBF1;--bg2:#EEF1F6;--ink:#1D2433;--ink2:#6D7587;--ink3:#A3B1C6;
- --hi:#FFFFFF;--lo:#BFC7D5;
- --blue:#3E7BE6;--blue2:#2A5BC8;--blue-soft:#DCE7FB;
- --glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.7);
- --ok:#1F8A5B;--ok-bg:#DDF2E8;--warn:#A8650A;--warn-bg:#FBEBD0;--bad:#B23A3A;--bad-bg:#F8DEDE;--orange:#F08A24;
+:root{color-scheme:light only;
+ --bg:#EFEDE4;--bg2:#E9E7DD;--ink:#333D35;--ink2:#7A8379;--ink3:#B4BBAE;
+ --hi:#FFFFFC;--lo:#D3D0C3;
+ --blue:#6F8C72;--blue2:#5A765D;--blue-soft:#DFE6DA;--sage:#8FA88F;
+ --grad:linear-gradient(140deg,#A3B9A0 0%,#7F9A80 55%,#66826A 100%);
+ --gsh:0 10px 20px -8px rgba(92,120,95,.55);
+ --glass:rgba(244,242,234,.62);--glass-b:rgba(255,255,255,.75);
+ --ok:#4F7A55;--ok-bg:#E1EADC;--warn:#94702A;--warn-bg:#F2E8D2;--bad:#A0524B;--bad-bg:#F2E0DC;--orange:#B98A4B;
  --r:24px;
- --out:8px 8px 18px var(--lo),-8px -8px 18px var(--hi);
+ --out:7px 7px 16px var(--lo),-7px -7px 16px var(--hi);
  --out-sm:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);
- --in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi);
+ --in:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);
  --safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom)}
-@media (prefers-color-scheme:dark){:root{
- --bg:#141A27;--bg2:#182031;--ink:#E9EEF7;--ink2:#97A2B8;--ink3:#56627A;
- --hi:#1E2638;--lo:#0A0E17;--blue:#5B92F2;--blue2:#3566D6;--blue-soft:#1F2C47;
- --glass:rgba(24,32,49,.6);--glass-b:rgba(255,255,255,.08);
- --ok:#7FDBA6;--ok-bg:#16352A;--warn:#F2C77E;--warn-bg:#3A2E16;--bad:#F3A3A3;--bad-bg:#3A1D22}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-body:before{content:"";position:fixed;inset:-20% -20% auto auto;width:80vw;height:60vh;background:radial-gradient(closest-side,rgba(62,123,230,.22),transparent);pointer-events:none;z-index:0}
+html,body{margin:0;height:100%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .44 0 0 0 0 .38 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body:before{content:"";position:fixed;inset:-20% -20% auto auto;width:80vw;height:60vh;background:radial-gradient(closest-side,rgba(143,168,143,.18),transparent);pointer-events:none;z-index:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 .screen{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--safe-t) + 14px) 18px calc(110px + var(--safe-b));z-index:1}
 .screen[hidden]{display:none}
+.screen{background:inherit;will-change:transform}
+.screen.sliding{box-shadow:-10px 0 30px rgba(60,70,55,.12)}
 .neu{background:var(--bg);border-radius:var(--r);box-shadow:var(--out)}
 .neu-in{background:var(--bg);border-radius:16px;box-shadow:var(--in)}
 .ibtn{width:48px;height:48px;border-radius:50%;background:var(--bg);box-shadow:var(--out-sm);display:grid;place-items:center;font-size:18px;color:var(--ink2);flex:none}
@@ -51,7 +50,7 @@ a{color:inherit;text-decoration:none}
 .sec h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .sec span{font-size:13px;color:var(--ink2)}
 /* hero */
-.hero{position:relative;border-radius:28px;padding:20px;color:#fff;overflow:hidden;background:linear-gradient(140deg,#5B95F5 0%,#3E7BE6 45%,#2A5BC8 100%);box-shadow:0 18px 34px -12px rgba(42,91,200,.55),var(--out-sm)}
+.hero{position:relative;border-radius:28px;padding:20px;color:#fff;overflow:hidden;background:var(--grad);box-shadow:0 18px 30px -14px rgba(92,120,95,.6),var(--out-sm)}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
 .hero .t1{font-size:15px;opacity:.9;font-weight:600}
 .hero .t2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0 2px;line-height:1.1}
@@ -66,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .pills::-webkit-scrollbar{display:none}
 .pill-b{flex:none;height:46px;padding:0 20px;border-radius:23px;background:var(--bg);box-shadow:var(--out-sm);font-size:15px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
 .pill-b i{width:9px;height:9px;border-radius:50%}
-.pill-b[aria-selected="true"]{background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;box-shadow:0 10px 20px -8px rgba(42,91,200,.7)}
+.pill-b[aria-selected="true"]{background:var(--grad);color:#fff;box-shadow:var(--gsh)}
 .pill-b[aria-selected="true"] i{background:#fff!important}
 /* quick */
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
@@ -81,11 +80,11 @@ a{color:inherit;text-decoration:none}
 .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .b{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:24px;background:var(--bg);box-shadow:var(--out-sm);font-weight:700;font-size:15px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .b:active{box-shadow:var(--in)}
-.b.pri{background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;box-shadow:0 10px 20px -8px rgba(42,91,200,.7)}
+.b.pri{background:var(--grad);color:#fff;box-shadow:var(--gsh)}
 .b.danger{color:var(--bad)}
 .b.sm{flex:none;height:38px;font-size:14px;padding:0 14px}
 .slide{display:flex;align-items:center;height:64px;border-radius:32px;padding:6px;background:var(--bg);box-shadow:var(--out-sm);margin-top:16px}
-.slide .knob{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 16px -6px rgba(42,91,200,.7)}
+.slide .knob{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--gsh)}
 .slide span{flex:1;text-align:center;font-weight:700}
 .slide em{font-style:normal;color:var(--ink3);letter-spacing:-2px;margin-right:14px;font-weight:800}
 /* day cards */
@@ -116,7 +115,7 @@ a{color:inherit;text-decoration:none}
 .it.done .num{opacity:.4;box-shadow:var(--out-sm)}
 .it.now .card{box-shadow:0 0 0 2px var(--orange),var(--out-sm)}
 .tick{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:var(--in);display:grid;place-items:center;font-size:16px;color:transparent;font-weight:800}
-.it.done .tick,.ck.on .tick{background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;box-shadow:0 6px 12px -5px rgba(42,91,200,.7)}
+.it.done .tick,.ck.on .tick{background:var(--grad);color:#fff;box-shadow:var(--gsh)}
 .mv{display:flex;gap:12px;align-items:center;margin:-4px 0 14px;font-size:13px;color:var(--ink2);font-weight:600}
 .mv .car{flex:none;width:44px;text-align:center;font-size:15px}
 .mv .ln{flex:1;padding:8px 14px;border-radius:16px;box-shadow:var(--in)}
@@ -149,7 +148,7 @@ table.bud tr.tot td{border:0;font-size:17px;padding-top:14px;color:var(--blue)}
 nav.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));display:flex;gap:10px;padding:8px;border-radius:40px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 14px 30px -10px rgba(30,45,80,.35);z-index:1000}
 nav.tabbar button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);background:var(--bg);box-shadow:var(--out-sm)}
 nav.tabbar svg{width:24px;height:24px}
-nav.tabbar button[aria-current="page"]{background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;box-shadow:0 10px 20px -6px rgba(42,91,200,.75)}
+nav.tabbar button[aria-current="page"]{background:var(--grad);color:#fff;box-shadow:var(--gsh)}
 /* map */
 #sMap{padding:0}
 #map{position:absolute;inset:0;background:var(--bg2)}
@@ -158,12 +157,12 @@ nav.tabbar button[aria-current="page"]{background:linear-gradient(140deg,#5B95F5
 .glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 24px -8px rgba(30,45,80,.3)}
 .mtop .pills{margin:0 -14px;padding:4px 14px 8px}
 .mtop .pill-b{height:40px;padding:0 16px;font-size:14px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 18px -8px rgba(30,45,80,.35)}
-.mtop .pill-b[aria-selected="true"]{background:linear-gradient(140deg,#5B95F5,#2A5BC8);border-color:transparent}
+.mtop .pill-b[aria-selected="true"]{background:var(--grad);border-color:transparent}
 .mtools{display:flex;flex-direction:column;gap:10px;align-items:flex-end;margin-top:6px}
 .gbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-.gbtn[aria-pressed="true"]{background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff}
+.gbtn[aria-pressed="true"]{background:var(--grad);color:#fff}
 .mnav{position:absolute;left:14px;right:14px;bottom:calc(98px + var(--safe-b));z-index:500;display:flex;align-items:center;gap:10px;height:64px;border-radius:32px;padding:6px}
-.mnav .knob{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,#5B95F5,#2A5BC8);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 16px -6px rgba(42,91,200,.7);flex:none}
+.mnav .knob{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:var(--gsh);flex:none}
 .mnav .mid{flex:1;text-align:center;font-weight:700;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mnav .sm{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--ink2);flex:none}
 .toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--safe-t) + 70px);font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:18px;z-index:700;max-width:88%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -171,11 +170,12 @@ nav.tabbar button[aria-current="page"]{background:linear-gradient(140deg,#5B95F5
 .mapmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--ink2);z-index:400}
 .pin{width:32px;height:32px;border-radius:50%;color:#fff;font:800 13px/28px -apple-system,system-ui;text-align:center;border:2px solid #fff;box-shadow:0 6px 12px -3px rgba(20,30,60,.45);transition:transform .2s}
 .pin.sq{border-radius:11px}
-.pin.sel{transform:scale(1.35);box-shadow:0 0 0 6px rgba(62,123,230,.3),0 6px 12px -3px rgba(20,30,60,.45)}
+.pin.sel{transform:scale(1.35);box-shadow:0 0 0 6px rgba(111,140,114,.35),0 6px 12px -3px rgba(20,30,60,.45)}
 .pin.done{opacity:.45}
-.me{width:20px;height:20px;border-radius:50%;background:#3E7BE6;border:3px solid #fff;box-shadow:0 0 0 10px rgba(62,123,230,.22)}
+.me{width:20px;height:20px;border-radius:50%;background:#6F8C72;border:3px solid #fff;box-shadow:0 0 0 10px rgba(111,140,114,.25)}
 .leaflet-control-attribution{font-size:9.5px;background:var(--glass)!important;backdrop-filter:blur(8px);border-radius:8px 0 0 0}
 .leaflet-container{font:inherit;background:var(--bg2)}
+.leaflet-tile-pane{filter:saturate(.45) sepia(.18) brightness(1.03) contrast(.95)}
 .picking #map{cursor:crosshair}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(20,28,45,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:1500;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -194,8 +194,7 @@ body.sheetmap .mnav{display:none}
 .sheet .btns .b{flex:1 1 40%}
 .sheet .btns.nowrap{flex-wrap:nowrap}.sheet .btns.nowrap .b{flex:1 1 0}
 .sheet.map .b{background:rgba(255,255,255,.35);box-shadow:none;border:1px solid var(--glass-b)}
-@media (prefers-color-scheme:dark){.sheet.map .b{background:rgba(255,255,255,.06)}}
-.sheet.map .b.pri{background:linear-gradient(140deg,#5B95F5,#2A5BC8);border:0}
+.sheet.map .b.pri{background:var(--grad);border:0}
 /* form */
 .f{margin-top:14px}
 .f label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:0 0 6px 6px}
@@ -303,7 +302,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='dalat27-app-v2';
-const DAYCOL=['#3E7BE6','#E0609A','#F08A24','#22A6A0','#7C6CE0'];
+const DAYCOL=['#6F8C72','#C27F8B','#C29A55','#5C8A8C','#8A7BA3'];
 let ST=Object.assign({done:{},check:{},plan:null},JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(ST));
 // working copy of the plan (editable). Base comes from data.js
@@ -330,14 +329,59 @@ prep();
 let tab='Home',day=0,sel=-1,playing=null;
 
 // ---------- navigation ----------
-function go(t,anchor){
- closeSheet();tab=t;document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!=='s'+t);
- document.querySelectorAll('nav.tabbar button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- if(t!=='Map')stopPlay();
- if(t==='Map'){MAP.init();setTimeout(()=>{if(MAP.m){MAP.m.invalidateSize();MAP.draw()}},40)}
+const ORDER=['Home','Map','Plan','Info'];
+const EASE='cubic-bezier(.32,.72,0,1)',DUR=420;
+function renderTab(t){
+ if(t==='Map'){MAP.init();setTimeout(()=>{if(MAP.m){MAP.m.invalidateSize();MAP.draw()}},30)}
  if(t==='Plan')renderPlan();if(t==='Home')renderHome();if(t==='Info')renderInfo();
- if(anchor)setTimeout(()=>$(anchor).scrollIntoView({behavior:'smooth'}),40);else $('s'+t).scrollTop=0;
 }
+function setNav(t){document.querySelectorAll('nav.tabbar button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+let sliding=false;
+function place(el,x,anim){el.style.transition=anim?`transform ${DUR}ms ${EASE}`:'none';el.style.transform=`translate3d(${x}px,0,0)`}
+function finish(cur,nb,t,anchor){
+ cur.hidden=true;[cur,nb].forEach(e=>{e.style.transition='';e.style.transform='';e.classList.remove('sliding')});sliding=false;
+ if(t==='Map'&&MAP.m)MAP.m.invalidateSize();
+ if(anchor)$(anchor).scrollIntoView({behavior:'smooth'});
+}
+function go(t,anchor){
+ closeSheet();
+ if(t!=='Map')stopPlay();
+ if(t===tab){renderTab(t);if(anchor)$(anchor).scrollIntoView({behavior:'smooth'});else $('s'+t).scrollTo({top:0,behavior:'smooth'});return}
+ if(sliding)return;
+ const cur=$('s'+tab),nb=$('s'+t),W=innerWidth,dir=ORDER.indexOf(t)>ORDER.indexOf(tab)?1:-1;
+ tab=t;setNav(t);nb.hidden=false;if(!anchor)nb.scrollTop=0;renderTab(t);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish(cur,nb,t,anchor);return}
+ sliding=true;cur.classList.add('sliding');nb.classList.add('sliding');
+ place(nb,dir*W,false);place(cur,0,false);nb.offsetWidth;
+ place(nb,0,true);place(cur,-dir*W*.3,true);cur.style.filter='';
+ setTimeout(()=>finish(cur,nb,t,anchor),DUR+20);
+}
+// interactive swipe between pages (like iOS)
+(()=>{
+ let x0,y0,t0,axis=null,nbT=null,nb=null,cur=null,dx=0,W=0;
+ const blocked=el=>el.closest('.pills,.days,.sheet,input,textarea,select,.leaflet-marker-icon,nav.tabbar,.mnav,.mtools');
+ document.addEventListener('touchstart',e=>{
+  if(sliding||e.touches.length>1||blocked(e.target))return;
+  W=innerWidth;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();axis=null;nb=null;dx=0;
+  if(tab==='Map'&&x0>28&&x0<W-28){x0=null;return} // on the map, swipe only from the screen edges
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;
+  if(!axis){if(Math.abs(mx)<8&&Math.abs(my)<8)return;axis=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';
+   if(axis==='x'){cur=$('s'+tab);const i=ORDER.indexOf(tab)+(mx<0?1:-1);nbT=ORDER[i]||null;
+    if(nbT){nb=$('s'+nbT);nb.hidden=false;nb.scrollTop=0;renderTab(nbT);nb.classList.add('sliding')}cur.classList.add('sliding');closeSheet();}}
+  if(axis!=='x')return;e.preventDefault();
+  dx=mx;if(!nbT||(mx<0)!==(ORDER.indexOf(nbT)>ORDER.indexOf(tab)))dx=mx/3; // rubber band at the ends
+  place(cur,dx,false);if(nb)place(nb,dx<0?W+dx:-W+dx,false);
+ },{passive:false});
+ document.addEventListener('touchend',()=>{
+  if(x0==null||axis!=='x'){x0=null;return}x0=null;
+  const v=Math.abs(dx)/Math.max(1,Date.now()-t0),ok=nb&&(Math.abs(dx)>W*.28||v>.5)&&Math.abs(dx)>30;
+  sliding=true;
+  if(ok){const t=nbT;if(t!=='Map')stopPlay();tab=t;setNav(t);place(nb,0,true);place(cur,dx<0?-W*.3:W*.3,true);const c=cur,n=nb;setTimeout(()=>finish(c,n,t),DUR+20)}
+  else{place(cur,0,true);if(nb)place(nb,dx<0?W:-W,true);const c=cur,n=nb;setTimeout(()=>{if(n){n.hidden=true;n.style.transition='';n.style.transform='';n.classList.remove('sliding')}c.style.transition='';c.style.transform='';c.classList.remove('sliding');sliding=false},DUR+20)}
+ });
+})();
 document.querySelector('nav.tabbar').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const[t,a]=g.dataset.go.split(':');if(t==='info')go('Info',a);else if(t==='plan'){day=+a;go('Plan')}});
 function pills(el,withAll){el.innerHTML=(withAll?[`<button class="pill-b" data-d="-1" aria-selected="${day<0}">All</button>`]:[]).concat(D.map((d,i)=>`<button class="pill-b" data-d="${i}" aria-selected="${day===i}"><i style="background:${d.c}"></i>${esc(d.lbl)}</button>`)).join('');const c=el.querySelector('[aria-selected="true"]');c&&c.scrollIntoView({inline:'center',block:'nearest'})}
@@ -490,13 +534,12 @@ function editDay(di){
 function toast2(t){const el=$('toast');if(tab==='Map'){toast(t);return}let x=document.getElementById('t2');if(!x){x=document.createElement('div');x.id='t2';x.className='toast glass';x.style.position='fixed';document.body.appendChild(x)}x.textContent=t;x.classList.add('on');clearTimeout(toast2.h);toast2.h=setTimeout(()=>x.classList.remove('on'),1800)}
 
 // ---------- map ----------
-const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const MAP={m:null,layers:null,markers:{},me:null,fix:false,pick:null,cache:JSON.parse(localStorage.getItem('dalat27-routes')||'{}'),
  init(){
   if(this.m)return;
   if(typeof L==='undefined'){$('map').innerHTML='<div class="mapmsg"><div><div style="font-size:40px">🗺️</div><b>Map needs internet the first time</b><br>Connect to Wi-Fi or data and reopen the app. After that it works offline.</div></div>';return}
   this.m=L.map('map',{zoomControl:false,attributionControl:true}).setView([11.94,108.44],13);
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(this.m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(this.m);
   this.layers=L.layerGroup().addTo(this.m);
   this.m.on('click',e=>{if(this.pick){const id=this.pick;this.pick=null;document.body.classList.remove('picking');P[id].a=e.latlng.lat;P[id].o=e.latlng.lng;P[id].custom=1;commit();toast('📍 '+P[id].n+' moved');this.draw()}});
   $('mChips').onclick=e=>{const c=e.target.closest('.pill-b');if(c){stopPlay();day=+c.dataset.d;sel=-1;closeSheet();this.draw()}};
