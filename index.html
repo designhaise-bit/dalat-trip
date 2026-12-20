@@ -308,11 +308,8 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(ST));
 // working copy of the plan (editable). Base comes from data.js
 function basePlan(){const D=clone(DAYS);D.forEach((d,di)=>{d.c=DAYCOL[di]||d.c;d.s.forEach((s,i)=>s.id='b'+di+'_'+i)});return{places:clone(PLACES),days:D}}
 let PL=ST.plan||basePlan();
-// Migrate a saved (edited) plan to new data: hotel 2 changed from New Life to Pine View (adds Pine View + ISMAEL places)
-(function(){if(!ST.plan)return;const ps=PL.places;let ch=false;
- if(ps.newlife){delete ps.newlife;ch=true;PL.days.forEach(d=>{if(d.logic)d.logic=d.logic.replace(/New Life Hotel/g,'Pine View Hotel (Cam Ly, west side)').replace(/New Life/g,'Pine View');d.s.forEach(s=>{if(s.p==='newlife')s.p='pineview';if(s.alt==='newlife')s.alt='pineview'})})}
- ['pineview','ismael'].forEach(k=>{if(!ps[k]&&PLACES[k]){ps[k]=clone(PLACES[k]);ch=true}});
- if(ch){ST.plan=PL;save()}})();
+// New base itinerary (PLAN_REV in data.js): drop an older saved plan and its ticks so phones get the new route
+if((ST.rev||0)<PLAN_REV){ST.plan=null;ST.done={};PL=basePlan();ST.rev=PLAN_REV;save()}
 let P=PL.places,D=PL.days;
 function commit(){ST.plan=PL;save();prep()}
 function prep(){P=PL.places;D=PL.days;D.forEach((d,di)=>{d.s.sort((a,b)=>startMin(a.t)-startMin(b.t));let n=0;d.num={};d.s.forEach((s,i)=>{s.di=di;s.i=i;if(!s.m){n++;if(!(s.p in d.num))d.num[s.p]=n}})})}

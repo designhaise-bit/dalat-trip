@@ -1,5 +1,5 @@
 // Da Lat Trip – offline support. Bump VERSION after changing files.
-const VERSION='dalat-v6';
+const VERSION='dalat-v7';
 const SHELL=['./','index.html','data.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const LIBS=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(SHELL);await Promise.all(LIBS.map(u=>fetch(u,{mode:'cors'}).then(r=>c.put(u,r)).catch(()=>{})))}).then(()=>self.skipWaiting()))});
