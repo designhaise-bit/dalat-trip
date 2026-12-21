@@ -39,16 +39,18 @@ const DAYS=[
  {t:'18:00–19:15',x:'Halal dinner',p:'hawa',c:'RM60–90'},
  {t:'19:15–20:30',x:'Market stroll',p:'market',c:'RM20–40',tip:'Avoid unverified meat skewers and sauces.'},
  {t:'20:30–21:00',x:'Return to hotel',p:'bach',m:1,r:'Grab/taxi',c:'RM15–25',tip:'Rest early.'}]},
-{date:'2027-01-19',lbl:'Tue 19',title:'Birthday day 🎂 · Flower Plateau & Mongo Land',c:'#C2416F',logic:'Private driver for the whole day: Dalat Flower Plateau for birthday photos, then Mongo Land (both on the Tà Nung side, west of town). Halal lunch in town, back to Bạch Place to freshen up; birthday dinner at Fatimah, then cake at the hotel.',s:[
+{date:'2027-01-19',lbl:'Tue 19',title:'Birthday day 🎂 · Flower Plateau, Mongo Land & Floating Town',c:'#C2416F',logic:'Private driver for the whole day: Dalat Flower Plateau for birthday photos, then Mongo Land and the lakeside Floating Town café (all on the Tà Nung side, west of town). Late halal lunch in town, back to Bạch Place to freshen up; birthday dinner at Fatimah, then cake at the hotel.',s:[
  {t:'07:30–08:15',x:'Breakfast',p:'bach',c:'RM30–50',tip:'If hotel breakfast isn\'t halal-verified, eat at Kampung Melayu, 27/6 Yersin.',alt:'kampung'},
  {t:'08:15–08:45',x:'Transfer',p:'plateau',m:1,r:'Private car + driver for the full day',c:'RM120–180',tip:'~11 km west via Hoàng Văn Thụ and the Tà Nung pass. Same driver all day; they wait at each stop.'},
  {t:'08:45–10:30',x:'Birthday photos',p:'plateau',c:'RM60–80',tip:'Opens 07:00. Ticket reported VND140,000 each; verify 2027 price. Morning light is best.'},
  {t:'10:30–10:50',x:'Transfer',p:'mongo',m:1,r:'Private car (same driver)',c:'Included',tip:'Same Tà Nung area; short drive.'},
- {t:'10:50–12:50',x:'Fun + photos',p:'mongo',c:'RM60–100',tip:'Plan ~2 hours. Confirm 2027 prices and ride inclusions.'},
- {t:'12:50–13:30',x:'Return to city',p:'sarah',m:1,r:'Private car (same driver)',c:'Included',tip:'Driver waits during lunch.'},
- {t:'13:30–14:30',x:'Halal lunch',p:'sarah',c:'RM45–70',tip:'Or Kampung Melayu. Call ahead.',alt:'kampung'},
- {t:'14:30–14:45',x:'Return to hotel',p:'bach',m:1,r:'Private car (same driver)',c:'Included',tip:'Agree a 17:15 pickup with the driver.'},
- {t:'14:45–17:15',x:'Birthday break',p:'bach',tip:'Shower, rest, dress up. Arrange the cake with the hotel in advance.'},
+ {t:'10:50–12:30',x:'Fun + photos',p:'mongo',c:'RM60–100',tip:'About 1 h 40 min here so Floating Town fits. Confirm 2027 prices and ride inclusions.'},
+ {t:'12:30–12:45',x:'Transfer',p:'floating',m:1,r:'Private car (same driver)',c:'Included',tip:'~5 km further into Tà Nung.'},
+ {t:'12:45–13:45',x:'Lakeside café stop',p:'floating',c:'RM20–40',tip:'Drinks only: food isn\'t verified halal. Lunch is late today, so have a light halal snack with you.'},
+ {t:'13:45–14:30',x:'Return to city',p:'sarah',m:1,r:'Private car (same driver)',c:'Included',tip:'~20 km back to town. Driver waits during lunch.'},
+ {t:'14:30–15:15',x:'Halal lunch',p:'sarah',c:'RM45–70',tip:'Or Kampung Melayu. Call ahead.',alt:'kampung'},
+ {t:'15:15–15:30',x:'Return to hotel',p:'bach',m:1,r:'Private car (same driver)',c:'Included',tip:'Agree a 17:15 pickup with the driver.'},
+ {t:'15:30–17:15',x:'Birthday break',p:'bach',tip:'Shower, rest, dress up. Arrange the cake with the hotel in advance.'},
  {t:'17:15–18:00',x:'Transfer',p:'fatimah',m:1,r:'Private car (same driver)',c:'Included',tip:'Call before leaving to confirm they\'re open.'},
  {t:'18:00–19:30',x:'Birthday dinner',p:'fatimah',c:'RM80–120',tip:'Best strict-halal choice. Closes ~20:00, so keep it early.'},
  {t:'19:30–20:00',x:'Return to hotel',p:'bach',m:1,r:'Private car (same driver)',c:'Included',tip:'Last drop-off of the day. Keep dinner early: Fatimah closes ~20:00.'},
@@ -96,7 +98,7 @@ const FLIGHTS=[
 const CAFES=[
  {p:'still',when:'Thu 21 Jan · 10:30–11:45'},
  {p:'seventt',when:'Tue 19 Jan · optional'},
- {p:'happyhill'},{p:'floating'},{p:'thom'},{p:'reply1994'},{p:'nomad'},{p:'binhyen'}];
+ {p:'floating',when:'Tue 19 Jan · 12:45–13:45'},{p:'happyhill'},{p:'thom'},{p:'reply1994'},{p:'nomad'},{p:'binhyen'}];
 const HOTELS=[{p:'bach',dates:'18–20 Jan · 2 nights'},{p:'pineview',dates:'20–22 Jan · 2 nights'}];
 const HALAL_GUIDE=[
  {p:'fatimah',use:'Birthday dinner (19 Jan); lunch 20 Jan',note:'Strongest strict-halal choice. Call to reconfirm certificate, hours, reservation, cake policy.'},
@@ -110,10 +112,10 @@ const CHECK=[
  ['Confirm Fatimah halal certificate + 19 Jan dinner booking','Call +84 918 825 150; ask about cake/decoration.'],
  ['Confirm Sarah and Hajah Hawa are operating','Call/WhatsApp before relying on them.'],
  ['Ask Bạch Place about early luggage storage / check-in','Private car on 20 Jan is easiest with luggage.'],
- ['Book private car + driver for 19 Jan (full day)','Flower Plateau + Mongo Land, lunch, hotel, Fatimah dinner and back; driver waits at each stop.'],
+ ['Book private car + driver for 19 Jan (full day)','Flower Plateau + Mongo Land + Floating Town, lunch, hotel, Fatimah dinner and back; driver waits at each stop.'],
  ['Book private car + driver for 20 Jan (full day)','Hotel change with luggage + Datanla + Fatimah lunch + The Florest + Pine View.'],
  ['Confirm 2027 attraction prices and hours','Flower Plateau, Mongo Land, The Florest, Datanla, Flower Garden.'],
  ['Ask Pine View Hotel about breakfast ingredients','Don\'t assume buffet breakfast is halal. Halal Food ISMAEL (33 Hoàng Văn Thụ) is the backup.'],
  ['Arrange birthday cake','Hotel fridge, delivery, candles, surprise setup.'],
  ['Prepare offline map and VND cash','Open each day in this app once on Wi-Fi so the map is cached.']];
-const PLAN_REV=4; // bump when the base itinerary changes; saved phone edits are replaced by the new plan
+const PLAN_REV=5; // bump when the base itinerary changes; saved phone edits are replaced by the new plan
