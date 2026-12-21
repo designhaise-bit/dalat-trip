@@ -272,6 +272,7 @@ body.sheetmap .mnav{display:none}
  <div class="sec" id="flights"><h2>Flights</h2><span>AirAsia</span></div><div class="list" id="iFlights"></div>
  <div class="sec" id="hotels"><h2>Hotels</h2></div><div class="list" id="iHotels"></div>
  <div class="sec" id="halal"><h2>Halal food</h2><span>call ahead</span></div><div class="list" id="iHalal"></div>
+ <div class="sec" id="cafes"><h2>Cafés</h2><button class="b sm" data-go="map:cafes">🗺 Show on map</button></div><div class="list" id="iCafes"></div>
  <div class="neu" style="padding:16px;font-size:13.5px;color:var(--ink2)">Don't assume hotel breakfast, night-market skewers, grilled rice paper or street sauces are halal. Prayer rooms are reported at Sarah, Hajah Hawa and Fatimah.</div>
  <div class="sec" id="check"><h2>Pre-trip to-do</h2><span id="ckCount"></span></div><div class="neu" style="padding:6px 18px" id="iCheck"></div>
  <div class="sec"><h2>Budget for 2</h2><span>RM</span></div><div class="neu" style="padding:8px 18px 16px" id="iBudget"></div>
@@ -310,6 +311,7 @@ function basePlan(){const D=clone(DAYS);D.forEach((d,di)=>{d.c=DAYCOL[di]||d.c;d
 let PL=ST.plan||basePlan();
 // New base itinerary (PLAN_REV in data.js): drop an older saved plan and its ticks so phones get the new route
 if((ST.rev||0)<PLAN_REV){ST.plan=null;ST.done={};PL=basePlan();ST.rev=PLAN_REV;save()}
+for(const k in PLACES)if(!PL.places[k])PL.places[k]=clone(PLACES[k]);
 let P=PL.places,D=PL.days;
 function commit(){ST.plan=PL;save();prep()}
 function prep(){P=PL.places;D=PL.days;D.forEach((d,di)=>{d.s.sort((a,b)=>startMin(a.t)-startMin(b.t));let n=0;d.num={};d.s.forEach((s,i)=>{s.di=di;s.i=i;if(!s.m){n++;if(!(s.p in d.num))d.num[s.p]=n}})})}
@@ -385,8 +387,8 @@ function go(t,anchor){
  });
 })();
 document.querySelector('nav.tabbar').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const[t,a]=g.dataset.go.split(':');if(t==='info')go('Info',a);else if(t==='plan'){day=+a;go('Plan')}});
-function pills(el,withAll){el.innerHTML=(withAll?[`<button class="pill-b" data-d="-1" aria-selected="${day<0}">All</button>`]:[]).concat(D.map((d,i)=>`<button class="pill-b" data-d="${i}" aria-selected="${day===i}"><i style="background:${d.c}"></i>${esc(d.lbl)}</button>`)).join('');const c=el.querySelector('[aria-selected="true"]');c&&c.scrollIntoView({inline:'center',block:'nearest'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const[t,a]=g.dataset.go.split(':');if(t==='info')go('Info',a);else if(t==='plan'){day=+a;go('Plan')}else if(t==='map'){day=-2;sel=-1;go('Map');setTimeout(()=>MAP.draw(),90)}});
+function pills(el,withAll){el.innerHTML=(withAll?[`<button class="pill-b" data-d="-1" aria-selected="${day===-1}">All</button>`,`<button class="pill-b" data-d="-2" aria-selected="${day===-2}">☕ Cafés</button>`]:[]).concat(D.map((d,i)=>`<button class="pill-b" data-d="${i}" aria-selected="${day===i}"><i style="background:${d.c}"></i>${esc(d.lbl)}</button>`)).join('');const c=el.querySelector('[aria-selected="true"]');c&&c.scrollIntoView({inline:'center',block:'nearest'})}
 
 // ---------- home ----------
 function nextStop(){
@@ -552,6 +554,11 @@ const MAP={m:null,layers:null,markers:{},me:null,fix:false,pick:null,cache:JSON.
   if(!geo){try{const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p[1]+','+p[0]).join(';')+'?overview=full&geometries=geojson');const j=await r.json();geo=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);this.cache[key]=geo;try{localStorage.setItem('dalat27-routes',JSON.stringify(this.cache))}catch(e){}}catch(e){return}}
   if(!this.layers.hasLayer(g))return;g.removeLayer(fb);L.polyline(geo,{color:'#fff',weight:9,opacity:.7}).addTo(g);L.polyline(geo,{color,weight:5,opacity:.95}).addTo(g)},
  draw(){if(!this.m)return;pills($('mChips'),true);this.layers.clearLayers();this.markers={};
+  if(day===-2){const ids=CAFES.map(c=>c.p).concat(HOTELS.map(h=>h.p)).filter(id=>P[id]);
+   ids.forEach(id=>{const c=P[id].k==='hotel'?'#6F8C72':'#8B6447';const mk=L.marker([P[id].a,P[id].o],{icon:this.icon(id,c,P[id].k==='cafe'?'☕':null),draggable:this.fix,title:P[id].n}).addTo(this.layers);
+    mk.bindTooltip(P[id].n,{direction:'top',offset:[0,-14]});mk.on('click',()=>{if(!this.fix)openPlace(id)});
+    mk.on('dragend',()=>{const ll=mk.getLatLng();P[id].a=ll.lat;P[id].o=ll.lng;P[id].custom=1;commit();toast('Pin saved');this.draw()});this.markers[id]={mk,c}});
+   this.marks();this.label();this.fit(ids);return}
   const ds=day<0?D.map((d,i)=>i):[day];ds.forEach(di=>{const g=L.layerGroup().addTo(this.layers);this.road(route(D[di]),D[di].c,g)});
   const ids=day<0?[...new Set(D.flatMap(d=>d.s.map(s=>s.p)))].filter(id=>P[id]):Object.keys(D[day].num).filter(id=>P[id]);
   ids.forEach(id=>{const di=day<0?D.findIndex(d=>d.s.some(s=>s.p===id)):day;const c=D[di].c;
@@ -562,8 +569,8 @@ const MAP={m:null,layers:null,markers:{},me:null,fix:false,pick:null,cache:JSON.
   this.marks();this.label();if(sel<0)this.fit(ids);},
  fit(ids){ids=ids||Object.keys(this.markers);let f=ids.filter(id=>id!=='airport');if(!f.length)f=ids;if(!f.length)return;this.m.fitBounds(L.latLngBounds(f.map(id=>[P[id].a,P[id].o])),{paddingTopLeft:[40,130],paddingBottomRight:[70,190],maxZoom:15})},
  marks(){if(!this.m)return;const cur=day>=0&&sel>=0&&D[day].s[sel]?D[day].s[sel].p:null;
-  for(const[id,o] of Object.entries(this.markers)){const dn=day>=0&&D[day].s.filter(s=>s.p===id&&!s.m).every(s=>ST.done[s.id]);o.mk.setIcon(this.icon(id,o.c,day<0?null:D[day].num[id],id===cur,dn));o.mk.setZIndexOffset(id===cur?1000:0);if(o.mk.dragging)this.fix?o.mk.dragging.enable():o.mk.dragging.disable()}},
- label(){$('mLabel').textContent=day<0?'All days':sel>=0?D[day].s[sel].x:D[day].lbl+' · '+D[day].title},
+  for(const[id,o] of Object.entries(this.markers)){const dn=day>=0&&D[day].s.filter(s=>s.p===id&&!s.m).every(s=>ST.done[s.id]);o.mk.setIcon(this.icon(id,o.c,day===-2?(P[id].k==='cafe'?'☕':null):day<0?null:D[day].num[id],id===cur,dn));o.mk.setZIndexOffset(id===cur?1000:0);if(o.mk.dragging)this.fix?o.mk.dragging.enable():o.mk.dragging.disable()}},
+ label(){$('mLabel').textContent=day===-2?'Cafés + our 2 hotels':day<0?'All days':sel>=0?D[day].s[sel].x:D[day].lbl+' · '+D[day].title},
  select(i){if(day<0||i<0||!D[day].s[i])return;sel=i;const s=D[day].s[i],p=P[s.p];this.marks();this.label();
   const z=Math.max(this.m.getZoom(),15),pt=this.m.project([p.a,p.o],z);pt.y+=window.innerHeight*.2;this.m.flyTo(this.m.unproject(pt,z),z,{duration:.8});openSheet(s.id)},
  pickFor(id){if(!this.m)return;this.pick=id;document.body.classList.add('picking');toast('Tap the map where “'+P[id].n+'” is',4000);const p=P[id];this.m.flyTo([p.a,p.o],16)}
@@ -582,6 +589,7 @@ $('bFix').onclick=()=>{if(!MAP.m)return;MAP.fix=!MAP.fix;$('bFix').setAttribute(
 function renderInfo(){
  $('iFlights').innerHTML=FLIGHTS.map(f=>`<div class="neu" style="padding:16px 18px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2)"><span>${f.code} · ${f.date}</span><span>${f.note}</span></div><div class="flight"><div><div class="ap">${f.from.split(' ')[0]}</div><div class="tm">${f.dep}</div></div><div class="mid"><span>✈</span></div><div style="text-align:right"><div class="ap">${f.to.split(' ')[0]}</div><div class="tm">${f.arr}</div></div></div></div>`).join('');
  $('iHotels').innerHTML=HOTELS.map(h=>{const p=P[h.p];return`<div class="neu li"><span class="ibtn">🏨</span><div class="body"><div class="t">${esc(p.n)}</div><div class="s">${esc(h.dates)} · ${esc(p.addr||'')}</div></div><a class="b sm pri" href="${gdir(p)}" target="_blank" rel="noopener">Go</a></div>`}).join('');
+ $('iCafes').innerHTML=CAFES.map(c=>{const p=P[c.p];if(!p)return'';return`<div class="neu li"><span class="ibtn">☕</span><div class="body"><div class="t">${esc(p.n)}</div><div class="s">${esc(c.when||'No time slot yet')} · ${esc(p.addr||'')}</div><div style="margin-top:6px"><span class="pill p-bad">Not verified halal</span></div></div><a class="b sm pri" href="${gdir(p)}" target="_blank" rel="noopener">Go</a></div>`}).join('');
  $('iHalal').innerHTML=HALAL_GUIDE.map(g=>{const p=g.p?P[g.p]:g.x;if(!p)return'';const hl=HALAL[p.h]||HALAL.none;return`<div class="neu" style="padding:16px"><div class="li" style="padding:0"><span class="ibtn">🍽️</span><div class="body"><div class="t">${esc(p.n)}</div><div class="s">${esc(p.addr||'')}${p.hrs?' · '+esc(p.hrs):''}</div></div></div><div style="margin:10px 0 6px"><span class="pill ${hl[0]}">${hl[1]}</span></div><div style="font-size:13.5px;color:var(--ink2)">${esc(g.use)}. ${esc(g.note)}</div><div class="btns"><a class="b sm pri" href="${gdir(p)}" target="_blank" rel="noopener">➤ Go</a>${p.ph?`<a class="b sm" href="${tel(p.ph)}">📞 Call</a><a class="b sm" href="${wa(p.ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div>`}).join('');
  $('iCheck').innerHTML=CHECK.map((c,i)=>`<div class="ck${ST.check[i]?' on':''}" data-ck="${i}"><span class="tick">✓</span><div><div class="t">${esc(c[0])}</div><div class="s">${esc(c[1])}</div></div></div>`).join('');
  $('ckCount').textContent=CHECK.filter((c,i)=>ST.check[i]).length+' / '+CHECK.length;

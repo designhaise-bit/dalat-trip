@@ -16,6 +16,13 @@ const PLACES={
  ismael:{n:'Halal Food ISMAEL',k:'food',h:'self',a:11.9389,o:108.4232,addr:'33 Hoàng Văn Thụ, Cam Ly',ph:'+84 911 950 526',hrs:'07:00–20:00',info:'Same street as Pine View Hotel. Check exact current address. Pin is approximate.'},
  florest:{n:'The Florest – Hoa Trong Rừng',k:'sight',a:11.9555,o:108.3800,addr:'Thôn 4, Cam Ly'},
  mongo:{n:'Mongo Land',k:'sight',a:11.9440,o:108.3640,addr:'Tổ 16, Thôn 1, Tà Nung',hrs:'07:00–18:00',info:'Plan ~2 hours. 2026 adult ticket ≈ VND120,000.'},
+ seventt:{n:'Seven-T Coffee',k:'cafe',h:'none',a:11.9512,o:108.3752,addr:'Inside Dalat Flower Plateau (Cao Nguyên Hoa), Tà Nung pass',info:'Pine-forest café inside the Flower Plateau. Not verified halal. Pin is approximate.'},
+ happyhill:{n:'Happy Hill Cafe',k:'cafe',h:'none',a:11.8834,o:108.4179,addr:'Hoa Phượng Tím, near Tuyền Lâm Lake',info:'Garden/photo café (Đảo trái tim Hồ Tuyền Lâm). Not verified halal.'},
+ floating:{n:'Floating Town',k:'cafe',h:'none',a:11.9210,o:108.3410,addr:'Tổ 4, Thôn 2, Tà Nung',info:'Lakeside café in the Tà Nung hills, ~20 km west of the centre. Not verified halal.'},
+ thom:{n:'THƠM cafe',k:'cafe',h:'none',a:11.9237,o:108.4449,addr:'Prenn Pass (Đèo Prenn)',info:'On the Prenn Pass road, near Datanla. Not verified halal.'},
+ reply1994:{n:'Reply 1994 Cafe',k:'cafe',h:'none',a:11.9411,o:108.4835,addr:'Hẻm 31 Sào Nam, Xuân Trường',info:'East of the city (~5 km from the market). Not verified halal.'},
+ nomad:{n:'The Nomad Café (Miền Du Mục)',k:'cafe',h:'none',a:11.9405,o:108.4849,addr:'Lâm Văn Thạnh, Xuân Trường',hrs:'05:00–21:00',info:'Hillside camp-style café near Reply 1994. Ticket ~VND100,000 incl. a drink and a grilled skewer: skip the skewer (not halal-verified).'},
+ binhyen:{n:'Suối Bình Yên Cafe',k:'cafe',h:'none',a:11.9020,o:108.4408,addr:'Hoa Cẩm Tú Cầu, Xuân Hương (near Datanla)',hrs:'07:00–18:00',info:'Stream-side garden café. Entry ~VND120,000 incl. one drink. Not verified halal.'},
  hasfarm:{n:'Dalat Hasfarm flower shop',k:'shop',a:11.9406,o:108.4352,addr:'Nguyễn Văn Trỗi area',info:'Ask them to wrap flowers for travel.'}
 };
 // m:1 = transfer row. p = where it happens (for transfers: the destination)
@@ -86,6 +93,10 @@ const HALAL={hvn:['p-ok','HVN-certified · reconfirm'],self:['p-warn','Halal-onl
 const FLIGHTS=[
  {code:'AK571',date:'Mon 18 Jan',from:'KUL T2',dep:'09:55',to:'DLI',arr:'11:10',note:'Arrival times in Vietnam time'},
  {code:'AK572',date:'Fri 22 Jan',from:'DLI',dep:'11:40',to:'KUL T2',arr:'14:55',note:'Arrival in Malaysia time (GMT+8)'}];
+const CAFES=[
+ {p:'still',when:'Thu 21 Jan · 10:30–11:45'},
+ {p:'seventt',when:'Tue 19 Jan · optional'},
+ {p:'happyhill'},{p:'floating'},{p:'thom'},{p:'reply1994'},{p:'nomad'},{p:'binhyen'}];
 const HOTELS=[{p:'bach',dates:'18–20 Jan · 2 nights'},{p:'pineview',dates:'20–22 Jan · 2 nights'}];
 const HALAL_GUIDE=[
  {p:'fatimah',use:'Birthday dinner (19 Jan); lunch 20 Jan',note:'Strongest strict-halal choice. Call to reconfirm certificate, hours, reservation, cake policy.'},
